@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Brushstrokes of Emotion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      
+      --bg-1:#fff3f6;      
+      --bg-2:#f4fff6;      
+      --bg-3:#fff7e9;      
+      --text:#2d3142;      
+      --muted:#6b7280;     
+      --card:#ffffff;
+      --border:#e9e7f2;
+      --accent:#ff7aa2;    
+      --accent-2:#5bd6a4;  
+      --accent-soft:rgba(255,122,162,.12);
+      --accent-2-soft:rgba(91,214,164,.14);
+      --shadow:0 10px 30px rgba(45,49,66,.08);
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;}
+    body{
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, var(--bg-3), transparent 60%),
+        radial-gradient(1200px 800px at 80% 0%, var(--bg-2), transparent 60%),
+        linear-gradient(180deg, #fff, var(--bg-1) 65%);
+      padding:16px;
+    }
+
+    .page{max-width:1100px;margin:0 auto 64px auto}
+
+    header{
+      text-align:center;
+      margin-bottom:24px;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:.45rem;
+      background:linear-gradient(90deg, var(--accent-soft), var(--accent-2-soft));
+      border:1px solid var(--border);
+      padding:.35rem .8rem;border-radius:999px;font-size:.82rem;color:#4c566a;
+    }
+    h1{
+      font-family:"Playfair Display",Georgia,serif;
+      font-size:clamp(2.2rem,4vw,3rem);
+      margin:.5rem 0 .25rem 0;
+      letter-spacing:.2px;
+    }
+    .subtitle{max-width:680px;margin:0 auto;color:var(--muted);font-size:1rem}
+
+    nav{
+      margin-top:16px;display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;
+    }
+    .nav-btn{
+      border:1px solid var(--border);
+      background:#fff; color:#495065;
+      padding:.55rem .9rem; border-radius:999px;
+      font-size:.86rem; cursor:pointer; transition:.25s;
+      box-shadow:var(--shadow);
+    }
+    .nav-btn:hover{transform:translateY(-1px); border-color:#ffd4e2; color:#1f2433}
+    .nav-btn.primary{background:linear-gradient(90deg,#ffd7e6,#d6ffe9); border-color:transparent}
+
+    section{margin-top:28px}
+
+    .section-title{
+      font-family:"Playfair Display",Georgia,serif;
+      font-size:1.6rem;margin-bottom:4px;
+    }
+    .section-sub{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+
+    /* emotion filter chips */
+    .chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:10px}
+    .chip{
+      border:1px solid var(--border);background:#fff;color:#475269;
+      border-radius:999px;font-size:.82rem;padding:.28rem .7rem;cursor:pointer;transition:.2s;
+    }
+    .chip[data-active="true"]{border-color:#bff1dc;background:#edfff7;color:#155b42}
+    .chip:hover{transform:translateY(-1px)}
+
+    /* cards */
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;
+    }
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:10px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+      transition:.25s;
+    }
+    .card:hover{transform:translateY(-3px)}
+    .card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .mini{font-size:.8rem;color:var(--muted)}
+    .emo{
+      font-size:.75rem;padding:.18rem .6rem;border-radius:999px;border:1px solid #ffe4ef;background:#fff5f9;color:#a23e68;
+    }
+    .emo.Hope{border-color:#ccf8e7;background:#eefff9;color:#197a5b}
+    .emo.Serenity{border-color:#e5f4ff;background:#f6fbff;color:#1d5f88}
+    .emo.Loneliness{border-color:#e6e0ff;background:#f7f5ff;color:#5146ad}
+    .emo.Chaos{border-color:#ffe5e5;background:#fff7f7;color:#9b2c2c}
+
+    .thumb{border-radius:12px;overflow:hidden;position:relative;margin-bottom:8px;height:190px}
+    .thumb img{
+      width:100%;height:100%;object-fit:cover;display:block;
+      transition:transform .3s ease; filter:saturate(1.15) contrast(1.03);
+    }
+    .card:hover .thumb img{transform:scale(1.02)}
+
+    .thumb .overlay{
+      position:absolute;inset:0;display:flex;align-items:flex-end;
+      background:linear-gradient(0deg, rgba(255,247,233,.9),rgba(255,247,233,0) 55%);
+      color:#3f3b2f;padding:8px;font-size:.8rem;opacity:0;transition:.25s;
+    }
+    .card:hover .thumb .overlay{opacity:1}
+
+    .card h3{font-size:1rem;margin:2px 0 2px 0;font-weight:600}
+    .card p{font-size:.88rem;color:#5a6277}
+
+    .card button{
+      margin-top:8px;font-size:.85rem;padding:.42rem .8rem;border-radius:12px;border:1px solid var(--border);
+      background:#fff;color:#1f2433;cursor:pointer;transition:.2s;box-shadow:var(--shadow)
+    }
+    .card button:hover{border-color:#ffd4e2;background:#fff7fb}
+
+    /* split layout */
+    .split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+    @media (max-width:840px){.split{grid-template-columns:1fr}}
+
+    /* form + list */
+    .label{font-size:.86rem;color:#586179;margin-bottom:4px}
+    select,textarea,input{
+      width:100%;background:#fff;border:1px solid var(--border);border-radius:12px;
+      padding:.55rem .7rem;font-size:.95rem;color:#1d2333;min-height:92px;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,#ffd7e6,#d6ffe9);border:none;border-radius:999px;
+      padding:.55rem 1rem;font-size:.92rem;color:#193b32;font-weight:600;cursor:pointer;
+      transition:.2s;box-shadow:var(--shadow);margin-top:8px
+    }
+    .btn-primary:hover{transform:translateY(-1px)}
+    .note{font-size:.82rem;color:#6b7280;margin-top:6px}
+
+    .list{margin-top:8px;max-height:210px;overflow:auto}
+    .item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.55rem .6rem;margin-bottom:.45rem}
+    .item .meta{font-size:.78rem;color:#7b8197}
+    .item .text{margin-top:.15rem;color:#2d3142}
+
+    .daily{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+    .daily-title{font-weight:700}
+    .daily-meta{color:#6b7280;font-size:.85rem;margin:.1rem 0 .4rem}
+    .daily-prompt{font-style:italic;color:#6b7280}
+
+    footer{text-align:center;color:#7a8095;font-size:.85rem;margin-top:24px}
+
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50}
+    .modal{
+      background:#fff;border:1px solid var(--border);border-radius:16px;max-width:560px;width:92%;
+      padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.18)
+    }
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .modal h3{font-size:1.15rem}
+    .x{border:none;background:none;color:#7b8197;font-size:1.2rem;cursor:pointer}
+    .sub{font-size:.88rem;color:#6b7280;margin-bottom:6px}
+    .m-title{color:#1f2433;margin-top:8px;font-weight:600}
+    .m-text{color:#3a4156;font-size:.96rem}
+    .hidden-visually{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+  </style>
+</head>
+<body>
+  <a class="hidden-visually" href="#main">Skip to content</a>
+  <div class="page" id="main">
+    <header>
+      <h1>Brushstrokes of Emotion</h1>
+      <p class="subtitle">An intimate, pastel-toned gallery where you explore Impressionist feelings, add gentle reflections, and keep a private emotion journal on your device.</p>
+      <nav>
+        <button class="nav-btn primary" onclick="scrollToId('gallery')">Gallery</button>
+        <button class="nav-btn" onclick="scrollToId('mirror')">Empathy Mirror</button>
+        <button class="nav-btn" onclick="scrollToId('daily')">Daily Painting</button>
+      </nav>
+    </header>
+
+    <!-- Gallery -->
+    <section id="gallery" aria-label="Gallery of Feelings">
+      <h2 class="section-title">The Gallery of Feelings</h2>
+      <p class="section-sub">Browse by emotion and open a short reflection. Use the chips to filter.</p>
+
+      <div class="chips" role="tablist" aria-label="Filter by emotion">
+        <button class="chip" data-emotion="All" data-active="true" onclick="setFilter('All', this)">All</button>
+        <button class="chip" data-emotion="Serenity" onclick="setFilter('Serenity', this)">Serenity</button>
+        <button class="chip" data-emotion="Loneliness" onclick="setFilter('Loneliness', this)">Loneliness</button>
+        <button class="chip" data-emotion="Hope" onclick="setFilter('Hope', this)">Hope</button>
+        <button class="chip" data-emotion="Chaos" onclick="setFilter('Chaos', this)">Chaos</button>
+      </div>
+
+      <div class="grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- Empathy Mirror -->
+    <section id="mirror" aria-label="Empathy Mirror">
+      <div class="split">
+        <div>
+          <h2 class="section-title">The Empathy Mirror</h2>
+          <p class="section-sub">A few honest lines are enough. Saved to your browser only.</p>
+
+          <div class="card" role="form" aria-label="Reflection form">
+            <div class="label">What emotion did you feel first</div>
+            <select id="emotion-select" aria-label="Emotion">
+              <option value="Serenity">Serenity</option>
+              <option value="Loneliness">Loneliness</option>
+              <option value="Hope">Hope</option>
+              <option value="Chaos">Chaos</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <div class="label" style="margin-top:8px">When was the last time you felt something similar</div>
+            <textarea id="reflection-text" placeholder="Write a few gentle lines..." aria-label="Reflection text"></textarea>
+
+            <button class="btn-primary" onclick="saveReflection()">Save to my local journal</button>
+            <p class="note">Nothing is sent to any server. You can clear everything anytime.</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">Your Recent Reflections</h2>
+          <p class="section-sub">Latest entries from your Empathy Mirror.</p>
+
+          <div class="card">
+            <div id="reflections-list" class="list" role="list"></div>
+            <button class="nav-btn" style="margin-top:6px" onclick="clearReflections()">Clear all reflections</button>
+          </div>
+
+          <div class="daily" style="margin-top:10px">
+            <div style="font-size:.9rem;color:#55607a;margin-bottom:6px">Tip</div>
+            Naming a feeling is already a form of regulation. Two sincere lines beat a perfect paragraph.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Painting -->
+    <section id="daily" aria-label="Daily Painting">
+      <h2 class="section-title">Daily Painting, Daily Reflection</h2>
+      <p class="section-sub">A tiny ritual: one artwork, one emotion, one prompt.</p>
+      <div class="daily" id="daily-box"></div>
+    </section>
+
+    <footer>
+      Built for learning and calm. Images from Wikimedia; reflections are local to your device.
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-reflection">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Artwork</h3>
+        <button class="x" aria-label="Close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="sub" id="modal-meta"></div>
+      <div class="m-title">Poetic reflection</div>
+      <div class="m-text" id="modal-reflection"></div>
+      <div class="m-title" style="margin-top:8px">Psychology insight</div>
+      <div class="m-text" id="modal-psychology"></div>
+    </div>
+  </div>
+
+  <script>
+    /* --------- DATA --------- */
+    const paintings = [
+      {
+        id:"serenity-waterlilies",
+        title:"Water Lilies",
+        artist:"Claude Monet",
+        year:"1906",
+        emotion:"Serenity",
+        img:"https://www.sireseyewear.com/cdn/shop/articles/Water_Lilies_1916_-_1919_-_Claude_Monet.webp?v=1722913097&width=2048.jpg",
+        hover:"Soft light on still water, like a breath that slows down.",
+        reflection:"Calm is not empty; it’s the moment every part of you agrees to rest for a while.",
+        psychology:"Cool greens and blues often signal lower arousal and safe predictability—many people read this as calm."
+      },
+      {
+        id:"loneliness-room",
+        title:"Bedroom in Arles",
+        artist:"Vincent van Gogh",
+        year:"1888",
+        emotion:"Loneliness",
+        img:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg/1200px-Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+        hover:"A simple room and a quiet ache.",
+        reflection:"Everything is in its place, yet a chair waits for someone who isn’t there.",
+        psychology:"Tilted lines and uneasy perspective can read as social absence or tension."
+      },
+      {
+        id:"hope-starry-night",
+        title:"Starry Night",
+        artist:"Vincent van Gogh",
+        year:"1889",
+        emotion:"Hope",
+        img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1200px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+        hover:"The sky won’t be quiet, but the stars insist.",
+        reflection:"Even turmoil can become something that glows.",
+        psychology:"Upward spirals + vivid yellow on deep blue: intensity guided toward transcendence."
+      },
+      {
+        id:"chaos-ballet",
+        title:"The Rehearsal",
+        artist:"Edgar Degas",
+        year:"1873",
+        emotion:"Chaos",
+        img:"https://collectionapi.metmuseum.org/api/collection/v1/iiif/436156/795921/main-image",
+        hover:"Minds scattered between discipline and distraction.",
+        reflection:"Like a busy mind trying to organise itself and almost, but not quite, succeeding.",
+        psychology:"Crowded overlaps raise tracking load; many experience this as cognitive noise."
+      }
+    ];
+
+    /* --------- HELPERS --------- */
+    function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
+
+    function fallbackImg(el){
+      // gentle gradient placeholder if an image fails to load
+      const svg = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='480'>
+        <defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+          <stop offset='0%' stop-color='#ffd7e6'/><stop offset='100%' stop-color='#d6ffe9'/>
+        </linearGradient></defs>
+        <rect width='100%' height='100%' fill='url(#g)'/>
+      </svg>`);
+      el.src = "data:image/svg+xml;charset=utf8," + svg;
+    }
+
+    function renderGallery(filter="All"){
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML="";
+      paintings.filter(p => filter==="All" ? true : p.emotion===filter)
+      .forEach(p=>{
+        const card = document.createElement("article");
+        card.className="card";
+        card.innerHTML=`
+          <div class="card-header">
+            <span class="emo ${p.emotion}">${p.emotion}</span>
+            <span class="mini">${p.year}</span>
+          </div>
+          <div class="thumb">
+            <img referrerpolicy="no-referrer" alt="${p.title} by ${p.artist}"
+                 src="${p.img}" onerror="fallbackImg(this)" loading="lazy" decoding="async" />
+            <div class="overlay">${p.hover}</div>
+          </div>
+          <h3>${p.title}</h3>
+          <p>By ${p.artist}</p>
+          <button aria-label="Open emotional reading of ${p.title}" onclick="openModal('${p.id}')">Open emotional reading</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // modal
+    function openModal(id){
+      const p = paintings.find(x=>x.id===id); if(!p) return;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-meta").textContent = `${p.artist} · ${p.year} · Emotion: ${p.emotion}`;
+      document.getElementById("modal-reflection").textContent = p.reflection;
+      document.getElementById("modal-psychology").textContent = p.psychology;
+      const bd = document.getElementById("modal-backdrop");
+      bd.style.display="flex";
+      // focus for accessibility
+      setTimeout(()=>document.querySelector(".x").focus(), 0);
+    }
+    function closeModal(){document.getElementById("modal-backdrop").style.display="none"}
+    document.addEventListener("keydown", (e)=>{if(e.key==="Escape") closeModal()});
+    document.getElementById("modal-backdrop").addEventListener("click", (e)=>{ if(e.target.id==="modal-backdrop") closeModal(); });
+
+    // filtering UI
+    let currentFilter = "All";
+    function setFilter(val, el){
+      currentFilter = val;
+      document.querySelectorAll(".chip").forEach(c=>c.dataset.active="false");
+      el.dataset.active="true";
+      renderGallery(currentFilter);
+    }
+
+    // empathy mirror local storage
+    const STORAGE_KEY="brushstrokes_reflections";
+    function loadReflections(){
+      const list = document.getElementById("reflections-list");
+      let items=[]; try{ items = JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); }catch{ items=[]; }
+      if(!Array.isArray(items) || items.length===0){
+        list.innerHTML = `<div class="item"><div class="meta">Empty for now</div><div class="text">Add a short note and it will appear here.</div></div>`;
+        return;
+      }
+      const latest = items.slice(-7).reverse();
+      list.innerHTML="";
+      latest.forEach(r=>{
+        const node = document.createElement("div"); node.className="item";
+        node.innerHTML = `<div class="meta">${r.date} · ${r.emotion}</div><div class="text">${escapeHTML(r.text)}</div>`;
+        list.appendChild(node);
+      })
+    }
+    function saveReflection(){
+      const emotion = document.getElementById("emotion-select").value;
+      const text = document.getElementById("reflection-text").value.trim();
+      if(!text){ alert("Write one or two honest lines first."); return; }
+      let items=[]; try{ items = JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); }catch{ items=[]; }
+      const now = new Date();
+      const dateString = now.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+      items.push({emotion,text,date:dateString});
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      document.getElementById("reflection-text").value="";
+      loadReflections();
+    }
+    function clearReflections(){
+      if(confirm("Clear all saved reflections on this device")){ localStorage.removeItem(STORAGE_KEY); loadReflections(); }
+    }
+    function escapeHTML(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+    // daily
+    function renderDaily(){
+      const p = paintings[Math.floor(Math.random()*paintings.length)];
+      const prompts=[
+        "Follow one colour for 30 seconds. What everyday memory surfaces first",
+        "If this scene could speak, what gentle advice would it give you today",
+        "What might be happening just outside the frame",
+        "If this was a message from your future self, what would it say"
+      ];
+      const prompt = prompts[Math.floor(Math.random()*prompts.length)];
+      const box = document.getElementById("daily-box");
+      box.innerHTML = `
+        <div class="daily-title">${p.title}</div>
+        <div class="daily-meta">${p.artist} · ${p.year} · Emotion: ${p.emotion}</div>
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center">
+          <div class="thumb" style="height:110px;border:1px solid var(--border);">
+            <img referrerpolicy="no-referrer" alt="${p.title} small"
+                 src="${p.img}" onerror="fallbackImg(this)" loading="lazy" decoding="async"/>
+          </div>
+          <div>
+            <div style="color:#56607a">${p.hover}</div>
+            <div class="daily-prompt" style="margin-top:6px">${prompt}</div>
+          </div>
+        </div>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", ()=>{
+      renderGallery();
+      loadReflections();
+      renderDaily();
+    });
+  </script>
+</body>
+</html>
